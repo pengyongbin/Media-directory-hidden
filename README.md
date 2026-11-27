@@ -84,6 +84,15 @@ Hook `com.android.providers.media.module`（Android 11+ 的 mainline MediaProvid
 
 ## 3. 安装与启用
 
+### 下载地址
+
+预编译好的 `app-debug.apk`（也可按第 2 节在本地自行编译）：
+
+- **夸克网盘**：https://pan.quark.cn/s/8507b69534e4?pwd=TA6B
+  - 提取码：`TA6B`
+  - 复制链接后打开「夸克 APP」即可获取。
+- **GitHub Actions 产物**：在 [Actions 页面](https://github.com/pengyongbin/Media-directory-hidden/actions) 最新一次运行记录的 Artifacts 区下载 `app-debug-apk`。
+
 1. 安装 APK。
 2. 打开 **LSPosed 管理器 → 模块 → 媒体目录隐藏 → 启用**。
 3. **作用域**里勾选 `MediaProvider`（包名 `com.android.providers.media.module`）。
