@@ -23,6 +23,7 @@ jobs:
       # runner 已预装 cmdline-tools，这里只补装编译所需的 platform / build-tools 并接受许可
       - name: Install SDK packages
         run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
           yes | sdkmanager --licenses || true
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
