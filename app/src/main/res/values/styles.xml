@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============ 卡片式分组容器 ============ -->
+    <style name="Card">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+    <!--
+        组标题：13sp（任务写的是 13dp，文字尺寸用 sp 才跟随系统字体缩放，
+        默认缩放下与 13dp 视觉一致）、sans-serif-medium 即半粗体、次要文字色。
+    -->
+    <style name="SectionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- ============ 按钮：主次分明 ============ -->
+    <!--
+        stateListAnimator 置空是关键：framework Material 的 Button 默认带
+         elevation 状态动画，会在按下/禁用时叠一层灰，正是「按钮发灰发糊」的来源。
+        去掉它，再用自己的纯色/描边 drawable，观感才干净。
+        textAllCaps=false 避免 framework 默认的全大写变换。
+    -->
+    <style name="PrimaryButton">
+        <item name="android:background">@drawable/bg_btn_primary</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="SecondaryButton">
+        <item name="android:background">@drawable/bg_btn_secondary</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- ============ 高级选项复选框 ============ -->
+    <style name="OptionCheckBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- ============ 多行路径输入框 ============ -->
+    <style name="PathInput">
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:padding">10dp</item>
+        <item name="android:gravity">top|start</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:typeface">monospace</item>
+        <item name="android:inputType">textMultiLine|textNoSuggestions</item>
+        <item name="android:minLines">3</item>
+    </style>
+
+    <!-- ============ 诊断日志文本 ============ -->
+    <style name="StatusText">
+        <item name="android:background">@drawable/bg_status</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:typeface">monospace</item>
+        <item name="android:textIsSelectable">true</item>
+    </style>
+
+    <!-- ============ 黑名单摘要 ============ -->
+    <style name="HideAppsSummary">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:typeface">monospace</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+</resources>

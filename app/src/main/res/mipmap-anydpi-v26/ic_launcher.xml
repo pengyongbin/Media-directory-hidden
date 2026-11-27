@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    API 26+ 的自适应图标。
+    background 用纯白，与原图白底一致，掩膜切到边缘时不会露出异色边。
+    foreground 是整幅插画（各密度 mipmap/ic_launcher_foreground.png），
+    人物脸部居中，圆形/方圆形掩膜裁掉外圈头发后主体仍然完整。
+    API 24/25 走 mipmap-*/ic_launcher.png 传统位图。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/icon_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>

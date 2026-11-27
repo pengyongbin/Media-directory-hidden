@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    固定浅色调色板。
+
+    为什么不做 DayNight：本模块沿用 framework 的 android:Theme.Material.Light.*，
+    不引入 MaterialComponents 依赖。所有背景色与文字色都在这里显式指定，
+    不依赖任何会随系统深色模式翻转的 framework 默认值，
+    因此无论系统处于浅色还是深色模式，本 App 都渲染同一套已验证对比度的浅色界面，
+    不会出现「深色模式下白底白字」或「按钮发灰发糊」的情况。
+
+    对比度（对白底 #FFFFFF，WCAG AA 正文要求 ≥ 4.5:1）：
+      text_primary   #1B1F24  ≈ 16.1:1
+      text_secondary #5A6472  ≈  6.0:1
+      text_hint      #6B7484  ≈  4.7:1
+      on_primary     #FFFFFF  对 primary #1F5FBF ≈ 6.1:1
+-->
+<resources>
+
+    <!-- 主色：中深蓝，白字在其上对比度约 6.1:1 -->
+    <color name="primary">#1F5FBF</color>
+    <color name="primary_dark">#164A96</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_ripple">#33FFFFFF</color>
+
+    <!-- 页面与卡片 -->
+    <color name="page_bg">#F2F4F7</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#E1E5EB</color>
+    <color name="divider">#E4E8EE</color>
+
+    <!-- 文字 -->
+    <color name="text_primary">#1B1F24</color>
+    <color name="text_secondary">#5A6472</color>
+    <color name="text_hint">#6B7484</color>
+
+    <!-- 次要按钮：浅蓝底 + 描边 + 主色文字 -->
+    <color name="secondary_btn_bg">#EEF3FD</color>
+    <color name="secondary_btn_stroke">#C7D8F5</color>
+    <color name="secondary_ripple">#221F5FBF</color>
+
+    <!-- 输入框 / 搜索框 -->
+    <color name="field_bg">#FFFFFF</color>
+    <color name="field_stroke">#D6DBE3</color>
+
+    <!-- 诊断日志区：极浅底，与卡片区分开 -->
+    <color name="status_bg">#F7F9FC</color>
+
+    <!-- 选择器「已选但被过滤」分组的提示底色 -->
+    <color name="hidden_group_bg">#FFF8E6</color>
+    <color name="hidden_group_text">#7A5B12</color>
+
+    <!-- 自适应图标背景：与原插画白底一致，掩膜裁切边缘时不露异色 -->
+    <color name="icon_background">#FFFFFF</color>
+
+</resources>

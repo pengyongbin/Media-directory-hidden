@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">媒体目录隐藏</string>
+    <string name="xposed_description">Hook MediaProvider，对勾选的应用隐藏指定目录下的视频（纯黑名单，未勾选的应用不受影响）</string>
+
+    <string name="label_enabled">启用隐藏</string>
+    <string name="label_hidden_paths">隐藏目录（每行一个绝对路径，目录内只隐藏视频）</string>
+    <string name="label_hide_apps">要隐藏的应用（黑名单：只有勾选的应用看不到）</string>
+    <string name="label_allow_system">放行 system_server（UID 1000）</string>
+    <string name="label_resolve_id">投影缺列时按 _id 反查路径与类型</string>
+    <string name="label_fail_closed">无法判定时丢弃整批结果（更安全，但可能让相册空白）</string>
+    <string name="label_verbose">输出详细日志（排查「藏不掉」时打开）</string>
+
+    <!-- 主界面分组标题 -->
+    <string name="section_advanced">高级选项</string>
+    <string name="section_diagnostics">诊断状态</string>
+
+    <string name="btn_pick_apps">选择要隐藏的应用…</string>
+    <string name="btn_save">保存并写入配置</string>
+    <string name="btn_reload">复制到 root 兜底路径（需 root）</string>
+
+    <string name="hint_paths">/storage/emulated/0/SecretFolder</string>
+    <string name="hint_hide_apps_empty">尚未选择任何应用 —— 此时所有应用都不受影响，照常读取。</string>
+
+    <!-- 主界面提示文案 -->
+    <string name="hide_apps_summary">已选 %1$d 个：</string>
+    <string name="toast_apps_picked">已选择 %1$d 个应用，记得点「保存并写入配置」</string>
+    <string name="toast_saved">已保存，MediaProvider 最多 3 秒后自动生效，无需重启</string>
+    <string name="err_parse_config">现有配置解析失败，已忽略：%1$s</string>
+    <string name="err_serialize">生成配置失败：%1$s</string>
+
+    <!--
+        诊断日志文案。这些字符串原先硬编码在 ConfigActivity 里，
+        资源化时逐条对齐了原始输出（含换行与缩进空格），
+        因为「底部诊断日志的输出内容」属于既有行为，不能变。
+        带前后导空格的值用双引号包住，否则 AAPT 会把空白裁掉。
+    -->
+    <string name="report_main_ok">"主配置写入成功:\n  %1$s\n"</string>
+    <string name="report_main_fail">"主配置写入失败:\n  %1$s\n"</string>
+    <string name="report_main_unavailable">"主配置不可用：getExternalMediaDirs() 返回空（外部存储未挂载？）\n"</string>
+    <string name="report_prefs_ok">"SharedPreferences 写入成功，chmod 全局可读=%1$b\n"</string>
+    <string name="report_prefs_fail">"SharedPreferences 写入失败: %1$s\n"</string>
+    <string name="report_su_result">"su 退出码=%1$d\n输出:\n%2$s"</string>
+    <string name="report_su_fail">"su 执行失败（设备可能没有 root）: %1$s"</string>
+    <string name="status_header_candidates">— Hook 侧会按顺序尝试这些路径 —</string>
+    <string name="status_header_prefs">"\n\n— SharedPreferences —\n  "</string>
+    <string name="status_prefs_exists">"  [存在, %1$dB, %2$s, canRead=%3$b]"</string>
+    <string name="status_prefs_missing">"  [不存在]"</string>
+    <string name="status_prefs_error">"&lt;读取失败: %1$s&gt;"</string>
+    <string name="status_tip_ttl">\n\n提示：保存后最多 3 秒自动生效，不需要重启 MediaProvider。</string>
+    <string name="status_tip_debug1">\n排查「藏不掉」：勾上「输出详细日志」，重启后看 LSPosed 日志里的</string>
+    <string name="status_tip_debug2">\n「启动配置自检」和 ①②③④⑤⑥ 逐环判定。</string>
+
+    <!-- 应用选择界面 -->
+    <string name="picker_title">选择要隐藏的应用</string>
+    <string name="picker_show_system">显示系统应用</string>
+    <string name="picker_ok">确定</string>
+    <string name="picker_cancel">取消</string>
+    <string name="picker_loading">正在读取本机应用列表…</string>
+    <string name="picker_icon_desc">应用图标</string>
+    <string name="picker_hidden_header">以下应用已勾选进黑名单，但被「显示系统应用」开关或搜索关键词过滤隐藏（或已卸载）。取消勾选即可移出黑名单：</string>
+
+    <!-- 搜索 -->
+    <string name="picker_search_hint">搜索应用名或包名</string>
+    <string name="picker_search_clear">清空搜索</string>
+    <string name="picker_empty">没有匹配的应用</string>
+
+    <!-- 列表行与摘要 -->
+    <string name="picker_system_label">%1$s（系统）</string>
+    <string name="picker_load_failed">读取应用列表失败：%1$s</string>
+    <string name="picker_visibility_warning">⚠ 只读到 %1$d 个应用，可能是包可见性受限。请确认清单里声明了 QUERY_ALL_PACKAGES。</string>
+    <string name="picker_summary_selected">已选 %1$d 个应用（这些应用看不到指定目录里的视频）</string>
+    <string name="picker_summary_visible">当前显示 %1$d 个</string>
+    <string name="picker_summary_hidden">，另有 %1$d 个已选应用被过滤隐藏，见列表顶部</string>
+</resources>

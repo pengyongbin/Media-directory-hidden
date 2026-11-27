@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    「已勾选进黑名单、但被当前过滤条件隐藏」的行。
+    没有图标和应用名（这类应用可能已卸载，或是不在当前过滤范围内的系统应用），
+    只给包名 + 一个默认勾选的复选框，取消勾选即移出黑名单。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="6dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="6dp">
+
+    <TextView
+        android:id="@+id/tv_hidden_pkg"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/text_primary"
+        android:textSize="12sp"
+        android:typeface="monospace" />
+
+    <CheckBox
+        android:id="@+id/cb_hidden_pick"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checked="true"
+        android:minWidth="48dp"
+        android:minHeight="48dp" />
+
+</LinearLayout>

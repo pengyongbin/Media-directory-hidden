@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    主界面：五个卡片式分组，组间 12dp、组内 8dp、页面左右 16dp。
+
+    顺序：① 总开关 → ② 隐藏目录 → ③ 黑名单应用 → ④ 高级选项
+          → 操作按钮（保存 / root 兜底）→ ⑤ 诊断状态
+
+    操作按钮放在 ④ 和 ⑤ 之间，是为了保住「诊断日志在页面最底部」这个既有位置约定。
+    诊断区用固定高度 200dp 的内层 ScrollView，长日志只在自己的区域里滚，
+    不会把整页撑变形。
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/page_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp">
+
+        <!-- ==================== ① 总开关 ==================== -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <CheckBox
+                android:id="@+id/cb_enabled"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="0dp"
+                android:text="@string/label_enabled"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- ==================== ② 隐藏目录 ==================== -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/label_hidden_paths" />
+
+            <EditText
+                android:id="@+id/et_paths"
+                style="@style/PathInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/hint_paths"
+                android:importantForAutofill="no" />
+
+        </LinearLayout>
+
+        <!-- ==================== ③ 黑名单应用 ==================== -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/label_hide_apps" />
+
+            <Button
+                android:id="@+id/btn_pick_apps"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_pick_apps" />
+
+            <TextView
+                android:id="@+id/tv_hide_apps"
+                style="@style/HideAppsSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+        <!-- ==================== ④ 高级选项 ==================== -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/section_advanced" />
+
+            <CheckBox
+                android:id="@+id/cb_allow_system"
+                style="@style/OptionCheckBox"
+                android:checked="true"
+                android:text="@string/label_allow_system" />
+
+            <CheckBox
+                android:id="@+id/cb_resolve_id"
+                style="@style/OptionCheckBox"
+                android:checked="true"
+                android:text="@string/label_resolve_id" />
+
+            <CheckBox
+                android:id="@+id/cb_fail_closed"
+                style="@style/OptionCheckBox"
+                android:text="@string/label_fail_closed" />
+
+            <CheckBox
+                android:id="@+id/cb_verbose"
+                style="@style/OptionCheckBox"
+                android:layout_marginBottom="0dp"
+                android:text="@string/label_verbose" />
+
+        </LinearLayout>
+
+        <!-- ==================== 操作按钮（主 / 次） ==================== -->
+        <Button
+            android:id="@+id/btn_save"
+            style="@style/PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="@string/btn_save" />
+
+        <Button
+            android:id="@+id/btn_root_copy"
+            style="@style/SecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="@string/btn_reload" />
+
+        <!-- ==================== ⑤ 诊断状态 ==================== -->
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="0dp">
+
+            <TextView
+                style="@style/SectionTitle"
+                android:text="@string/section_diagnostics" />
+
+            <!--
+                固定高度 + 内层滚动：长日志只在这 200dp 里滚，
+                不会把外层页面撑到几屏高。
+            -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:fillViewport="false"
+                android:scrollbars="vertical">
+
+                <TextView
+                    android:id="@+id/tv_status"
+                    style="@style/StatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </ScrollView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

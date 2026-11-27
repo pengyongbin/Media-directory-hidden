@@ -1,0 +1,67 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.mediahide'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.mediahide"
+        // minSdk 24 的两个原因：
+        //   1) ConfigActivity 用到 Context.getSharedPreferencesPath(String)，API 24 才有；
+        //   2) 本模块实际只在 Android 11+ 有意义——MediaProvider 从 Android 11 起才变成
+        //      mainline(APEX) 模块、包名才是 com.android.providers.media.module。
+        //      更低版本上模块能装上，但作用域里找不到目标进程，等于不生效。
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            // 注意：Xposed 模块如果开启 R8 混淆，必须保证 HookEntry 类名不被混淆，
+            // 因为 assets/xposed_init 里写的是硬编码的全限定类名。
+            // 这里直接关闭混淆，省去 keep 规则出错的风险。
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        resources {
+            // LSPosed API 的 jar 里带了一些无用的 META-INF 文件
+            excludes += ['META-INF/*.version', 'META-INF/*.kotlin_module']
+        }
+    }
+}
+
+dependencies {
+    // 应用选择列表用 RecyclerView（几百个应用 + 图标，需要视图复用）
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // =========================================================================
+    // 关键点：Xposed API 必须用 compileOnly（等价于老的 provided）
+    // 原因：这些类在运行时由 LSPosed 框架注入到宿主 ClassLoader，
+    //       如果打进 APK 会和框架自带的实现冲突，直接导致模块加载失败。
+    // =========================================================================
+    compileOnly 'de.robv.android.xposed:api:82'
+
+    // 如果 https://api.xposed.info/ 拉不下来（这个仓库偶尔不稳定），
+    // 把 api-82.jar 放到 app/libs/ 然后换成下面这行即可，效果完全一样：
+    // compileOnly files('libs/api-82.jar')
+
+    // 如果使用新版 libxposed 接口（LSPosed 1.9+ 推荐的 io.github.libxposed.api），
+    // 换成下面这行；本工程用的是经典 IXposedHookLoadPackage 接口，兼容性最好。
+    // compileOnly 'io.github.libxposed:api:100'
+}

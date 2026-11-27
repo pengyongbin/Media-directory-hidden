@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    「已选但被过滤」分组的标题行。
+    原先是在 Adapter 里 new TextView 拼出来的，样式散在 Java 代码里；
+    挪到布局文件后配色和间距统一由资源管理，Adapter 只负责 inflate。
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="12dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginEnd="12dp"
+    android:layout_marginBottom="4dp"
+    android:background="@drawable/bg_hidden_group"
+    android:lineSpacingExtra="2dp"
+    android:padding="10dp"
+    android:text="@string/picker_hidden_header"
+    android:textColor="@color/hidden_group_text"
+    android:textSize="12sp" />

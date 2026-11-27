@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 诊断日志区底：极浅灰蓝，与白色卡片区分，文字用次要色。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/status_bg" />
+    <corners android:radius="8dp" />
+    <stroke android:width="1dp" android:color="@color/card_stroke" />
+</shape>

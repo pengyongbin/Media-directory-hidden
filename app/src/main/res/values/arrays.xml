@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        LSPosed 推荐作用域。
+        Android 11+ 上 MediaProvider 是 mainline 模块，包名固定为
+        com.android.providers.media.module；
+        部分 ROM（如 Pixel 上的 Google 版）会替换成
+        com.google.android.providers.media.module，一并列出以兼容。
+        老的 com.android.providers.media 在 Android 11+ 只是一个空壳转发包，
+        Hook 它没有意义，但列进来不会影响什么。
+    -->
+    <string-array name="xposed_scope">
+        <item>com.android.providers.media.module</item>
+        <item>com.google.android.providers.media.module</item>
+        <item>com.android.providers.media</item>
+    </string-array>
+
+</resources>

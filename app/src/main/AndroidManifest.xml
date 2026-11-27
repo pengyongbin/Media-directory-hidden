@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        不需要申请任何存储权限：
+        配置写在 getExternalMediaDirs() 下（应用专属外部媒体目录），
+        任何 Android 版本都可以免权限读写自己的这个目录。
+    -->
+
+    <!--
+        包可见性（Android 11+ / targetSdk 30+ 的坑）：
+        不声明这个权限，getInstalledApplications(0) 只会返回极少数应用，
+        「选择要隐藏的应用」列表基本是空的。
+        本模块是侧载的 Xposed 模块，不走 Google Play 审核，
+        直接用 QUERY_ALL_PACKAGES 是最省事且合规的做法。
+    -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/AppTheme">
+
+        <!-- ===================== LSPosed / Xposed 模块声明 ===================== -->
+
+        <!-- 标记这是一个 Xposed 模块，LSPosed 靠它扫描出模块 -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+
+        <!-- 模块描述，显示在 LSPosed 管理器列表里 -->
+        <meta-data
+            android:name="xposeddescription"
+            android:value="@string/xposed_description" />
+
+        <!--
+            最低框架版本。82 = 经典 Xposed API 版本；
+            93 = LSPosed 支持的现代版本号。写 93 可以避免被老的 EdXposed 之类误加载。
+        -->
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+
+        <!--
+            LSPosed 专属：声明模块的作用域（推荐作用域）。
+            用户在 LSPosed 里启用本模块时会自动勾选这些应用，省得手动找。
+            这里必须填 MediaProvider 的 mainline 模块包名，而不是老的 com.android.providers.media。
+        -->
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+
+        <!-- ========================= 配置界面 ========================= -->
+        <activity
+            android:name=".ui.ConfigActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            应用多选列表。只由 ConfigActivity 内部 startActivityForResult 拉起，
+            不需要 exported，也不该被别的 App 直接打开。
+        -->
+        <activity
+            android:name=".ui.AppPickerActivity"
+            android:exported="false"
+            android:label="@string/picker_title" />
+
+    </application>
+
+</manifest>

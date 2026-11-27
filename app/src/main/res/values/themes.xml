@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        应用主题。parent 仍是 framework 的 android:Theme.Material.Light.DarkActionBar，
+        不引入 MaterialComponents / material 依赖。
+        这里只做两件事：把 framework 的颜色槽位接到自己的调色板，
+        以及把窗口背景设成页面灰，让白色卡片能浮出来。
+    -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:colorAccent">@color/primary</item>
+
+        <item name="android:windowBackground">@color/page_bg</item>
+        <item name="android:colorBackground">@color/page_bg</item>
+
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:editTextColor">@color/text_primary</item>
+
+        <!-- 复选框选中态 / 输入框下划线用主色，未选中态用次要文字色 -->
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlNormal">@color/text_secondary</item>
+        <item name="android:colorControlHighlight">@color/secondary_ripple</item>
+    </style>
+
+</resources>

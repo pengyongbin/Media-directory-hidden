@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        // 国内镜像优先，加速 AGP 插件下载；官方仓库兜底
+        maven { url = uri("https://mirrors.cloud.tencent.com/gradle/gradle-plugin") }
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/central") }
+        maven { url = uri("https://mirrors.cloud.tencent.com/nexus/repository/maven-public/") }
+        google()
+        mavenCentral()
+        // Xposed / LSPosed API 的官方仓库，de.robv.android.xposed:api:82 从这里解析
+        maven { url = uri("https://api.xposed.info/") }
+    }
+}
+
+rootProject.name = "MediaFolderHide"
+include ':app'

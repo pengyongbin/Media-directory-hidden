@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 选择器顶部「已选但被过滤」分组标题底：淡琥珀色，提示这一组是特殊状态。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/hidden_group_bg" />
+    <corners android:radius="6dp" />
+</shape>
